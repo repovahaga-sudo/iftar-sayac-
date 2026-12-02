@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İftar Sayacı</title>
+
+    <style>
+        body {
+            background: #10182b;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        h1 {
+            color: #ffd166;
+            font-size: 32px;
+        }
+
+        .kutu {
+            background: #202d49;
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+
+        #saat {
+            font-size: 35px;
+            color: #ffd166;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🌙 İftar Sayacı</h1>
+
+    <div class="kutu">
+        <h2>Hoş Geldin!</h2>
+        <p>İftar sayacı projemize hoş geldin.</p>
+        <p>Şu anki saat:</p>
+        <div id="saat">00:00:00</div>
+    </div>
+
+    <script>
+        function saatiGoster() {
+            let simdi = new Date();
+
+            let saat = simdi.toLocaleTimeString("tr-TR");
+
+            document.getElementById("saat").innerText = saat;
+        }
+
+        setInterval(saatiGoster, 1000);
+        saatiGoster();
+    </script>
+
+</body>
+</html>
