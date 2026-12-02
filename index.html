@@ -15,12 +15,11 @@
 body {
   margin: 0;
   min-height: 100vh;
-  color: #fff;
+  color: white;
   font-family: Arial, sans-serif;
   background:
-    radial-gradient(circle at 15% 15%, #35416b 0, transparent 35%),
+    radial-gradient(circle at 15% 15%, #35416b, transparent 35%),
     linear-gradient(145deg, #10152b, #202d4b);
-  overflow-x: hidden;
 }
 
 .stars {
@@ -28,10 +27,10 @@ body {
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
     radial-gradient(2px 2px at 70% 20%, #ffe5a0, transparent),
-    radial-gradient(2px 2px at 80% 65%, #fff, transparent),
-    radial-gradient(2px 2px at 35% 80%, #fff, transparent);
+    radial-gradient(2px 2px at 80% 65%, white, transparent),
+    radial-gradient(2px 2px at 35% 80%, white, transparent);
   background-size: 180px 180px;
   opacity: .65;
 }
@@ -56,7 +55,6 @@ body {
 h1 {
   color: #ffd477;
   font-size: 35px;
-  margin: 10px 0;
 }
 
 .subtitle {
@@ -66,7 +64,7 @@ h1 {
 
 .card {
   background: rgba(39, 53, 85, .88);
-  border: 1px solid rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255,255,255,.12);
   border-radius: 22px;
   padding: 25px 18px;
   margin: 18px 0;
@@ -75,7 +73,6 @@ h1 {
 
 .card h2 {
   color: #ffd477;
-  margin-top: 0;
 }
 
 .clock {
@@ -212,7 +209,7 @@ footer {
 
   <section class="card">
     <h2>🌟 Sitemiz Hakkında</h2>
-    <p>İftar Sayacı, seçtiğin iftar vaktine kalan süreyi gösteren küçük bir web projesidir.</p>
+    <p>İftar Sayacı, seçtiğin iftar vaktine kalan süreyi gösteren web projesidir.</p>
     <p>Bu siteyi kendi kodlarımızla geliştirdik!</p>
   </section>
 
@@ -231,22 +228,27 @@ const message = document.getElementById("message");
 
 let target = null;
 
+// Canlı saat
 function updateClock() {
   const now = new Date();
 
-  clock.textContent = now.toLocaleTimeString("tr-TR");
+  clock.textContent =
+    now.toLocaleTimeString("tr-TR");
 
-  date.textContent = now.toLocaleDateString("tr-TR", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric"
-  });
+  date.textContent =
+    now.toLocaleDateString("tr-TR", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
 }
 
+// İftar saatini kaydet
 function saveIftar() {
   if (!input.value) {
-    message.textContent = "Önce iftar tarihini ve saatini seç.";
+    message.textContent =
+      "Önce iftar tarihini ve saatini seç.";
     return;
   }
 
@@ -258,51 +260,107 @@ function saveIftar() {
   }
 
   if (selected <= new Date()) {
-    message.textContent = "Gelecekteki bir iftar zamanı seçmelisin.";
+    message.textContent =
+      "Gelecekteki bir iftar zamanı seçmelisin.";
     return;
   }
 
   target = selected;
-  message.textContent = "İftar saati kaydedildi! 🌙";
+
+  localStorage.setItem(
+    "iftarTime",
+    input.value
+  );
+
+  message.textContent =
+    "İftar saati kaydedildi! 🌙";
+
   updateCountdown();
 }
 
+// Daha önce kaydedilen saati yükle
+function loadIftar() {
+  const savedIftar =
+    localStorage.getItem("iftarTime");
+
+  if (!savedIftar) return;
+
+  const savedDate = new Date(savedIftar);
+
+  if (Number.isNaN(savedDate.getTime()) ||
+      savedDate <= new Date()) {
+    localStorage.removeItem("iftarTime");
+    message.textContent =
+      "Yeni bir iftar saati seçmelisin.";
+    return;
+  }
+
+  input.value = savedIftar;
+  target = savedDate;
+
+  message.textContent =
+    "Önceki iftar saatin yüklendi! 🌙";
+}
+
+// Geri sayım
 function updateCountdown() {
   if (!target) return;
 
-  const difference = target.getTime() - Date.now();
+  const difference =
+    target.getTime() - Date.now();
 
   if (difference <= 0) {
-    countdown.innerHTML = "<h2>🌙 İftar vakti geldi!</h2>";
-    message.textContent = "Hayırlı iftarlar!";
+    countdown.innerHTML =
+      "<h2>🌙 İftar vakti geldi!</h2>";
+
+    message.textContent =
+      "Hayırlı iftarlar!";
+
+    localStorage.removeItem("iftarTime");
     target = null;
     return;
   }
 
-  const hours = Math.floor(difference / 3600000);
-  const minutes = Math.floor((difference % 3600000) / 60000);
-  const seconds = Math.floor((difference % 60000) / 1000);
+  const hours =
+    Math.floor(difference / 3600000);
+
+  const minutes =
+    Math.floor((difference % 3600000) / 60000);
+
+  const seconds =
+    Math.floor((difference % 60000) / 1000);
 
   countdown.innerHTML = `
     <div class="time-box">
-      <strong>${hours}</strong><span>Saat</span>
+      <strong>${hours}</strong>
+      <span>Saat</span>
     </div>
+
     <div class="time-box">
-      <strong>${minutes}</strong><span>Dakika</span>
+      <strong>${minutes}</strong>
+      <span>Dakika</span>
     </div>
+
     <div class="time-box">
-      <strong>${seconds}</strong><span>Saniye</span>
+      <strong>${seconds}</strong>
+      <span>Saniye</span>
     </div>
   `;
 }
 
-function update() {
+// Sayfa başlat
+function startApp() {
+  loadIftar();
   updateClock();
   updateCountdown();
 }
 
-update();
-setInterval(update, 1000);
+startApp();
+
+setInterval(() => {
+  updateClock();
+  updateCountdown();
+}, 1000);
 </script>
 
 </body>
