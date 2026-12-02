@@ -3,8 +3,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10152b">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>İftar Sayacı 🌙</title>
 
 <style>
@@ -14,354 +13,324 @@
 
 body {
   margin: 0;
+  padding: 20px;
   min-height: 100vh;
-  color: white;
   font-family: Arial, sans-serif;
-  background:
-    radial-gradient(circle at 15% 15%, #35416b, transparent 35%),
-    linear-gradient(145deg, #10152b, #202d4b);
-}
-
-.stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(2px 2px at 20% 30%, white, transparent),
-    radial-gradient(2px 2px at 70% 20%, #ffe5a0, transparent),
-    radial-gradient(2px 2px at 80% 65%, white, transparent),
-    radial-gradient(2px 2px at 35% 80%, white, transparent);
-  background-size: 180px 180px;
-  opacity: .65;
-}
-
-.container {
-  position: relative;
-  width: min(92%, 650px);
-  margin: auto;
-  padding: 35px 0;
+  color: #fff;
   text-align: center;
+  background: linear-gradient(145deg, #07152e, #142b50);
 }
 
-.moon {
-  font-size: 65px;
-  animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-  50% { transform: translateY(-10px); }
+main {
+  max-width: 650px;
+  margin: auto;
 }
 
 h1 {
-  color: #ffd477;
+  color: #f5cc70;
   font-size: 35px;
 }
 
-.subtitle {
-  color: #cbd4ed;
-  margin-bottom: 28px;
+h2 {
+  color: #f5cc70;
 }
 
 .card {
-  background: rgba(39, 53, 85, .88);
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 22px;
-  padding: 25px 18px;
-  margin: 18px 0;
-  box-shadow: 0 12px 35px #0003;
+  margin: 20px 0;
+  padding: 24px;
+  border: 1px solid #d9ad54;
+  border-radius: 18px;
+  background: #ffffff12;
+  box-shadow: 0 8px 25px #0004;
 }
 
-.card h2 {
-  color: #ffd477;
-}
-
-.clock {
-  color: #ffd477;
-  font-size: clamp(38px, 10vw, 55px);
-  font-weight: bold;
-  margin: 15px 0;
-}
-
-.date {
-  color: #d6def2;
-}
-
-.countdown {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin: 22px 0;
-}
-
-.time-box {
-  background: #111a31;
-  border-radius: 12px;
-  padding: 14px 8px;
-  min-width: 65px;
-}
-
-.time-box strong {
-  display: block;
-  color: #ffd477;
-  font-size: 25px;
-}
-
-.time-box span {
-  font-size: 11px;
-  color: #cbd4ed;
-}
-
-input {
+select {
   width: 100%;
   padding: 14px;
-  margin: 12px 0;
+  margin-top: 12px;
   border-radius: 10px;
-  border: 1px solid #66749a;
-  background: #111a31;
-  color: white;
+  border: 1px solid #d9ad54;
   font-size: 16px;
-  color-scheme: dark;
 }
 
-button {
-  border: 0;
-  border-radius: 12px;
-  padding: 14px 22px;
-  background: #e8b957;
-  color: #18213b;
-  font-size: 16px;
+#clock {
+  font-size: 28px;
+  color: #f5cc70;
+}
+
+#countdown {
+  font-size: 34px;
   font-weight: bold;
-  cursor: pointer;
+  color: #f5cc70;
+  margin: 20px 0;
 }
 
-button:active {
-  transform: scale(.97);
+#status {
+  color: #ddd;
+  line-height: 1.6;
 }
 
-.message {
-  color: #ffe2a0;
-  min-height: 24px;
-  line-height: 1.5;
-}
-
-.quote {
-  color: #f6dfaa;
-  font-size: 18px;
-  line-height: 1.7;
-  font-style: italic;
+.banner {
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid #d9ad54;
 }
 
 footer {
-  color: #aebbd8;
+  margin-top: 30px;
+  color: #bbb;
   font-size: 13px;
-  padding: 20px;
 }
 </style>
 </head>
 
 <body>
-<div class="stars"></div>
+<main>
 
-<main class="container">
+<h1>🌙 İftar Sayacı</h1>
+<p>Ramazan'ın huzurunu birlikte yaşayalım</p>
 
-  <div class="moon">🌙</div>
-  <h1>İftar Sayacı</h1>
-  <p class="subtitle">Ramazan'ın huzurunu birlikte yaşayalım</p>
+<section class="card">
+  <h2>📍 Şehrini Seç</h2>
+  <select id="city"></select>
+  <p id="selectedCity">Ankara seçildi</p>
+</section>
 
-  <section class="card">
-    <h2>🕰️ Şu Anki Saat</h2>
-    <div class="clock" id="clock">00:00:00</div>
-    <div class="date" id="date"></div>
-  </section>
+<section class="card">
+  <h2>🕒 Türkiye Saati</h2>
+  <div id="clock">--:--:--</div>
+  <p id="today"></p>
+</section>
 
-  <section class="card">
-    <h2>🌅 İftara Kalan Süre</h2>
-    <p>İftar tarihini ve saatini seç:</p>
+<section class="card">
+  <h2>🌅 Bugünkü İftara Kalan</h2>
+  <div id="countdown">Yükleniyor...</div>
+  <p id="status">İftar vakti alınıyor...</p>
+  <p>Akşam vakti: <strong id="iftarTime">--:--</strong></p>
+</section>
 
-    <input type="datetime-local" id="iftarTime">
+<section class="card">
+  <h2>🌙 Ramazan Geri Sayımı</h2>
+  <div id="ramadanCountdown">Hesaplanıyor...</div>
+  <p>2027 Ramazan başlangıcı tahmini: 8 Şubat</p>
+  <small>Başlangıç tarihi hilal gözlemine ve resmî takvime göre değişebilir.</small>
+</section>
 
-    <button onclick="saveIftar()">Saati Kaydet</button>
-
-    <div class="countdown" id="countdown">
-      <div class="time-box">
-        <strong>--</strong><span>Saat</span>
-      </div>
-      <div class="time-box">
-        <strong>--</strong><span>Dakika</span>
-      </div>
-      <div class="time-box">
-        <strong>--</strong><span>Saniye</span>
-      </div>
-    </div>
-
-    <div class="message" id="message">
-      İftar saatini seçerek geri sayımı başlat.
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>✨ Ramazan Köşesi</h2>
-    <p class="quote">
-      "Paylaşmak güzeldir. Birlikte olmak berekettir."
-    </p>
-    <p>Sevdiklerinle güzel ve huzurlu bir Ramazan geçir. 💛</p>
-  </section>
-
-  <section class="card">
-    <h2>🌟 Sitemiz Hakkında</h2>
-    <p>İftar Sayacı, seçtiğin iftar vaktine kalan süreyi gösteren web projesidir.</p>
-    <p>Bu siteyi kendi kodlarımızla geliştirdik!</p>
-  </section>
-
-  <footer>
-    🌙 İftar Sayacı | Kendi projemiz
-  </footer>
+<footer>
+  İftar Sayacı © 2026
+  <p>Vakitler internet üzerinden alınır.</p>
+</footer>
 
 </main>
 
 <script>
-const clock = document.getElementById("clock");
-const date = document.getElementById("date");
-const input = document.getElementById("iftarTime");
-const countdown = document.getElementById("countdown");
-const message = document.getElementById("message");
+const provinces = [
+["Adana","Adana"],["Adıyaman","Adiyaman"],
+["Afyonkarahisar","Afyonkarahisar"],["Ağrı","Agri"],
+["Aksaray","Aksaray"],["Amasya","Amasya"],
+["Ankara","Ankara"],["Antalya","Antalya"],
+["Ardahan","Ardahan"],["Artvin","Artvin"],
+["Aydın","Aydin"],["Balıkesir","Balikesir"],
+["Bartın","Bartin"],["Batman","Batman"],
+["Bayburt","Bayburt"],["Bilecik","Bilecik"],
+["Bingöl","Bingol"],["Bitlis","Bitlis"],
+["Bolu","Bolu"],["Burdur","Burdur"],
+["Bursa","Bursa"],["Çanakkale","Canakkale"],
+["Çankırı","Cankiri"],["Çorum","Corum"],
+["Denizli","Denizli"],["Diyarbakır","Diyarbakir"],
+["Düzce","Duzce"],["Edirne","Edirne"],
+["Elazığ","Elazig"],["Erzincan","Erzincan"],
+["Erzurum","Erzurum"],["Eskişehir","Eskisehir"],
+["Gaziantep","Gaziantep"],["Giresun","Giresun"],
+["Gümüşhane","Gumushane"],["Hakkari","Hakkari"],
+["Hatay","Hatay"],["Iğdır","Igdir"],
+["Isparta","Isparta"],["İstanbul","Istanbul"],
+["İzmir","Izmir"],["Kahramanmaraş","Kahramanmaras"],
+["Karabük","Karabuk"],["Karaman","Karaman"],
+["Kars","Kars"],["Kastamonu","Kastamonu"],
+["Kayseri","Kayseri"],["Kırıkkale","Kirikkale"],
+["Kırklareli","Kirklareli"],["Kırşehir","Kirsehir"],
+["Kilis","Kilis"],["Kocaeli","Kocaeli"],
+["Konya","Konya"],["Kütahya","Kutahya"],
+["Malatya","Malatya"],["Manisa","Manisa"],
+["Mardin","Mardin"],["Mersin","Mersin"],
+["Muğla","Mugla"],["Muş","Mus"],
+["Nevşehir","Nevsehir"],["Niğde","Nigde"],
+["Ordu","Ordu"],["Osmaniye","Osmaniye"],
+["Rize","Rize"],["Sakarya","Sakarya"],
+["Samsun","Samsun"],["Siirt","Siirt"],
+["Sinop","Sinop"],["Sivas","Sivas"],
+["Şanlıurfa","Sanliurfa"],["Şırnak","Sirnak"],
+["Tekirdağ","Tekirdag"],["Tokat","Tokat"],
+["Trabzon","Trabzon"],["Tunceli","Tunceli"],
+["Uşak","Usak"],["Van","Van"],
+["Yalova","Yalova"],["Yozgat","Yozgat"],
+["Zonguldak","Zonguldak"]
+];
 
-let target = null;
+const citySelect = document.getElementById("city");
 
-// Canlı saat
+provinces.forEach(([name, apiName]) => {
+  const option = document.createElement("option");
+  option.value = apiName;
+  option.textContent = name;
+  citySelect.appendChild(option);
+});
+
+const savedCity = localStorage.getItem("iftarCity") || "Ankara";
+citySelect.value = savedCity;
+
+let iftarDate = null;
+let lastLoadedDate = "";
+
 function updateClock() {
   const now = new Date();
 
-  clock.textContent =
+  document.getElementById("clock").textContent =
     now.toLocaleTimeString("tr-TR");
 
-  date.textContent =
+  document.getElementById("today").textContent =
     now.toLocaleDateString("tr-TR", {
       weekday: "long",
       year: "numeric",
       month: "long",
       day: "numeric"
     });
+
+  const ramadan = new Date(2027, 1, 8);
+  const diff = ramadan - now;
+
+  document.getElementById("ramadanCountdown").textContent =
+    diff > 0
+      ? Math.ceil(diff / 86400000) + " gün kaldı"
+      : "Ramazan başladı!";
 }
 
-// İftar saatini kaydet
-function saveIftar() {
-  if (!input.value) {
-    message.textContent =
-      "Önce iftar tarihini ve saatini seç.";
-    return;
-  }
-
-  const selected = new Date(input.value);
-
-  if (Number.isNaN(selected.getTime())) {
-    message.textContent = "Geçerli bir tarih seç.";
-    return;
-  }
-
-  if (selected <= new Date()) {
-    message.textContent =
-      "Gelecekteki bir iftar zamanı seçmelisin.";
-    return;
-  }
-
-  target = selected;
-
-  localStorage.setItem(
-    "iftarTime",
-    input.value
-  );
-
-  message.textContent =
-    "İftar saati kaydedildi! 🌙";
-
-  updateCountdown();
+function getTodayKey() {
+  const d = new Date();
+  return [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, "0"),
+    String(d.getDate()).padStart(2, "0")
+  ].join("-");
 }
 
-// Daha önce kaydedilen saati yükle
-function loadIftar() {
-  const savedIftar =
-    localStorage.getItem("iftarTime");
+async function loadIftarTime() {
+  const city = citySelect.value;
+  const now = new Date();
 
-  if (!savedIftar) return;
+  const date =
+    String(now.getDate()).padStart(2, "0") + "-" +
+    String(now.getMonth() + 1).padStart(2, "0") + "-" +
+    now.getFullYear();
 
-  const savedDate = new Date(savedIftar);
+  document.getElementById("selectedCity").textContent =
+    citySelect.options[citySelect.selectedIndex].text + " seçildi";
 
-  if (Number.isNaN(savedDate.getTime()) ||
-      savedDate <= new Date()) {
-    localStorage.removeItem("iftarTime");
-    message.textContent =
-      "Yeni bir iftar saati seçmelisin.";
-    return;
+  document.getElementById("status").textContent =
+    "İftar vakti yükleniyor...";
+
+  try {
+    const url =
+      "https://api.aladhan.com/v1/timingsByCity/" +
+      date +
+      "?city=" + encodeURIComponent(city) +
+      "&country=Turkey&method=13";
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Vakit servisine ulaşılamadı.");
+    }
+
+    const result = await response.json();
+
+    if (result.code !== 200 || !result.data?.timings?.Maghrib) {
+      throw new Error("İftar vakti bulunamadı.");
+    }
+
+    const timeText = result.data.timings.Maghrib;
+    const match = timeText.match(/(\d{1,2}):(\d{2})/);
+
+    if (!match) {
+      throw new Error("Saat bilgisi okunamadı.");
+    }
+
+    const hour = Number(match[1]);
+    const minute = Number(match[2]);
+
+    if (hour > 23 || minute > 59) {
+      throw new Error("Geçersiz saat bilgisi.");
+    }
+
+    iftarDate = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate(),
+      hour,
+      minute,
+      0
+    );
+
+    lastLoadedDate = getTodayKey();
+
+    document.getElementById("iftarTime").textContent =
+      String(hour).padStart(2, "0") + ":" +
+      String(minute).padStart(2, "0");
+
+    document.getElementById("status").textContent =
+      "Bugünkü iftar vakti hazır.";
+      
+    updateCountdown();
+
+  } catch (error) {
+    iftarDate = null;
+    document.getElementById("countdown").textContent = "--:--:--";
+    document.getElementById("status").textContent =
+      "Vakit alınamadı. İnternet bağlantını kontrol edip sayfayı yenile.";
+    document.getElementById("iftarTime").textContent = "--:--";
   }
-
-  input.value = savedIftar;
-  target = savedDate;
-
-  message.textContent =
-    "Önceki iftar saatin yüklendi! 🌙";
 }
 
-// Geri sayım
 function updateCountdown() {
-  if (!target) return;
+  if (!iftarDate) return;
 
-  const difference =
-    target.getTime() - Date.now();
+  const now = new Date();
+  let diff = iftarDate - now;
 
-  if (difference <= 0) {
-    countdown.innerHTML =
-      "<h2>🌙 İftar vakti geldi!</h2>";
-
-    message.textContent =
-      "Hayırlı iftarlar!";
-
-    localStorage.removeItem("iftarTime");
-    target = null;
+  if (diff <= 0) {
+    document.getElementById("countdown").textContent = "🌙";
+    document.getElementById("status").textContent =
+      "Bugünkü iftar vakti geldi. Afiyet olsun!";
     return;
   }
 
-  const hours =
-    Math.floor(difference / 3600000);
+  const hours = Math.floor(diff / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
 
-  const minutes =
-    Math.floor((difference % 3600000) / 60000);
-
-  const seconds =
-    Math.floor((difference % 60000) / 1000);
-
-  countdown.innerHTML = `
-    <div class="time-box">
-      <strong>${hours}</strong>
-      <span>Saat</span>
-    </div>
-
-    <div class="time-box">
-      <strong>${minutes}</strong>
-      <span>Dakika</span>
-    </div>
-
-    <div class="time-box">
-      <strong>${seconds}</strong>
-      <span>Saniye</span>
-    </div>
-  `;
+  document.getElementById("countdown").textContent =
+    String(hours).padStart(2, "0") + ":" +
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
 }
 
-// Sayfa başlat
-function startApp() {
-  loadIftar();
-  updateClock();
-  updateCountdown();
-}
+citySelect.addEventListener("change", () => {
+  localStorage.setItem("iftarCity", citySelect.value);
+  loadIftarTime();
+});
 
-startApp();
+updateClock();
+loadIftarTime();
 
 setInterval(() => {
   updateClock();
   updateCountdown();
+
+  if (getTodayKey() !== lastLoadedDate) {
+    loadIftarTime();
+  }
 }, 1000);
 </script>
-
 </body>
 </html>
