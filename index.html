@@ -2,61 +2,308 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İftar Sayacı</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10152b">
+<title>İftar Sayacı 🌙</title>
 
-    <style>
-        body {
-            background: #10182b;
-            color: white;
-            font-family: Arial;
-            text-align: center;
-            padding: 40px 15px;
-        }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-        h1 {
-            color: #ffd166;
-            font-size: 32px;
-        }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%, #35416b 0, transparent 35%),
+    linear-gradient(145deg, #10152b, #202d4b);
+  overflow-x: hidden;
+}
 
-        .kutu {
-            background: #202d49;
-            padding: 25px;
-            border-radius: 20px;
-            margin-top: 30px;
-        }
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 70% 20%, #ffe5a0, transparent),
+    radial-gradient(2px 2px at 80% 65%, #fff, transparent),
+    radial-gradient(2px 2px at 35% 80%, #fff, transparent);
+  background-size: 180px 180px;
+  opacity: .65;
+}
 
-        #saat {
-            font-size: 35px;
-            color: #ffd166;
-        }
-    </style>
+.container {
+  position: relative;
+  width: min(92%, 650px);
+  margin: auto;
+  padding: 35px 0;
+  text-align: center;
+}
+
+.moon {
+  font-size: 65px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+h1 {
+  color: #ffd477;
+  font-size: 35px;
+  margin: 10px 0;
+}
+
+.subtitle {
+  color: #cbd4ed;
+  margin-bottom: 28px;
+}
+
+.card {
+  background: rgba(39, 53, 85, .88);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 22px;
+  padding: 25px 18px;
+  margin: 18px 0;
+  box-shadow: 0 12px 35px #0003;
+}
+
+.card h2 {
+  color: #ffd477;
+  margin-top: 0;
+}
+
+.clock {
+  color: #ffd477;
+  font-size: clamp(38px, 10vw, 55px);
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.date {
+  color: #d6def2;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.time-box {
+  background: #111a31;
+  border-radius: 12px;
+  padding: 14px 8px;
+  min-width: 65px;
+}
+
+.time-box strong {
+  display: block;
+  color: #ffd477;
+  font-size: 25px;
+}
+
+.time-box span {
+  font-size: 11px;
+  color: #cbd4ed;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 10px;
+  border: 1px solid #66749a;
+  background: #111a31;
+  color: white;
+  font-size: 16px;
+  color-scheme: dark;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 22px;
+  background: #e8b957;
+  color: #18213b;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.message {
+  color: #ffe2a0;
+  min-height: 24px;
+  line-height: 1.5;
+}
+
+.quote {
+  color: #f6dfaa;
+  font-size: 18px;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+footer {
+  color: #aebbd8;
+  font-size: 13px;
+  padding: 20px;
+}
+</style>
 </head>
 
 <body>
+<div class="stars"></div>
 
-    <h1>🌙 İftar Sayacı</h1>
+<main class="container">
 
-    <div class="kutu">
-        <h2>Hoş Geldin!</h2>
-        <p>İftar sayacı projemize hoş geldin.</p>
-        <p>Şu anki saat:</p>
-        <div id="saat">00:00:00</div>
+  <div class="moon">🌙</div>
+  <h1>İftar Sayacı</h1>
+  <p class="subtitle">Ramazan'ın huzurunu birlikte yaşayalım</p>
+
+  <section class="card">
+    <h2>🕰️ Şu Anki Saat</h2>
+    <div class="clock" id="clock">00:00:00</div>
+    <div class="date" id="date"></div>
+  </section>
+
+  <section class="card">
+    <h2>🌅 İftara Kalan Süre</h2>
+    <p>İftar tarihini ve saatini seç:</p>
+
+    <input type="datetime-local" id="iftarTime">
+
+    <button onclick="saveIftar()">Saati Kaydet</button>
+
+    <div class="countdown" id="countdown">
+      <div class="time-box">
+        <strong>--</strong><span>Saat</span>
+      </div>
+      <div class="time-box">
+        <strong>--</strong><span>Dakika</span>
+      </div>
+      <div class="time-box">
+        <strong>--</strong><span>Saniye</span>
+      </div>
     </div>
 
-    <script>
-        function saatiGoster() {
-            let simdi = new Date();
+    <div class="message" id="message">
+      İftar saatini seçerek geri sayımı başlat.
+    </div>
+  </section>
 
-            let saat = simdi.toLocaleTimeString("tr-TR");
+  <section class="card">
+    <h2>✨ Ramazan Köşesi</h2>
+    <p class="quote">
+      "Paylaşmak güzeldir. Birlikte olmak berekettir."
+    </p>
+    <p>Sevdiklerinle güzel ve huzurlu bir Ramazan geçir. 💛</p>
+  </section>
 
-            document.getElementById("saat").innerText = saat;
-        }
+  <section class="card">
+    <h2>🌟 Sitemiz Hakkında</h2>
+    <p>İftar Sayacı, seçtiğin iftar vaktine kalan süreyi gösteren küçük bir web projesidir.</p>
+    <p>Bu siteyi kendi kodlarımızla geliştirdik!</p>
+  </section>
 
-        setInterval(saatiGoster, 1000);
-        saatiGoster();
-    </script>
+  <footer>
+    🌙 İftar Sayacı | Kendi projemiz
+  </footer>
+
+</main>
+
+<script>
+const clock = document.getElementById("clock");
+const date = document.getElementById("date");
+const input = document.getElementById("iftarTime");
+const countdown = document.getElementById("countdown");
+const message = document.getElementById("message");
+
+let target = null;
+
+function updateClock() {
+  const now = new Date();
+
+  clock.textContent = now.toLocaleTimeString("tr-TR");
+
+  date.textContent = now.toLocaleDateString("tr-TR", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+}
+
+function saveIftar() {
+  if (!input.value) {
+    message.textContent = "Önce iftar tarihini ve saatini seç.";
+    return;
+  }
+
+  const selected = new Date(input.value);
+
+  if (Number.isNaN(selected.getTime())) {
+    message.textContent = "Geçerli bir tarih seç.";
+    return;
+  }
+
+  if (selected <= new Date()) {
+    message.textContent = "Gelecekteki bir iftar zamanı seçmelisin.";
+    return;
+  }
+
+  target = selected;
+  message.textContent = "İftar saati kaydedildi! 🌙";
+  updateCountdown();
+}
+
+function updateCountdown() {
+  if (!target) return;
+
+  const difference = target.getTime() - Date.now();
+
+  if (difference <= 0) {
+    countdown.innerHTML = "<h2>🌙 İftar vakti geldi!</h2>";
+    message.textContent = "Hayırlı iftarlar!";
+    target = null;
+    return;
+  }
+
+  const hours = Math.floor(difference / 3600000);
+  const minutes = Math.floor((difference % 3600000) / 60000);
+  const seconds = Math.floor((difference % 60000) / 1000);
+
+  countdown.innerHTML = `
+    <div class="time-box">
+      <strong>${hours}</strong><span>Saat</span>
+    </div>
+    <div class="time-box">
+      <strong>${minutes}</strong><span>Dakika</span>
+    </div>
+    <div class="time-box">
+      <strong>${seconds}</strong><span>Saniye</span>
+    </div>
+  `;
+}
+
+function update() {
+  updateClock();
+  updateCountdown();
+}
+
+update();
+setInterval(update, 1000);
+</script>
 
 </body>
 </html>
