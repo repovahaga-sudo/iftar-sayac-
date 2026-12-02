@@ -3,46 +3,99 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>İftar Sayacı | Ramazan Portalı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152e">
+<meta name="description" content="81 il için iftar sayacı, namaz vakitleri ve Ramazan özellikleri.">
+<title>İftar Sayacı 🌙</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:16px;font-family:Arial,sans-serif;
- color:#fff;text-align:center;
+ margin:0;padding:16px;
+ font-family:Arial,sans-serif;
+ color:white;text-align:center;
  background:linear-gradient(145deg,#061329,#142b50);
+ overflow-x:hidden;
 }
-main{max-width:760px;margin:auto}
+main{max-width:760px;margin:auto;position:relative;z-index:1}
 h1,h2{color:#f5cc70}
-h1{font-size:34px}
+h1{font-size:35px}
+h2{font-size:22px}
 p{line-height:1.6}
 .card{
- background:#ffffff10;border:1px solid #cba75b;
- border-radius:18px;padding:20px;margin:18px 0;
+ background:#ffffff10;
+ border:1px solid #cba75b;
+ border-radius:18px;
+ padding:20px;
+ margin:18px 0;
  box-shadow:0 7px 20px #0003;
 }
-select,button{
- padding:12px;border-radius:10px;border:1px solid #d9ad54;
+button,select,input{
+ padding:12px;
+ border-radius:10px;
  font-size:16px;
 }
-select{width:100%;margin:10px 0}
 button{
- background:#d9ad54;color:#15213a;
- font-weight:bold;cursor:pointer;margin:5px;
+ background:#d9ad54;
+ color:#15213a;
+ border:0;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px;
 }
 button:active{transform:scale(.97)}
+select,input[type=number]{
+ width:100%;
+ border:1px solid #d9ad54;
+ margin:10px 0;
+}
 #clock{font-size:28px;color:#f5cc70}
-#countdown{font-size:34px;color:#f5cc70;font-weight:bold}
-#tesbihCount{font-size:48px;color:#f5cc70}
+#countdown{font-size:36px;color:#f5cc70;font-weight:bold}
+#tesbihCount{font-size:50px;color:#f5cc70}
+#iftarStatus{color:#ddd}
 .menu{text-align:left}
-.menu li{margin:10px 0;line-height:1.5}
-footer{color:#aaa;margin:30px 0}
+.menu li{margin:10px 0}
+footer{color:#bbb;margin:35px 0}
+.stars{
+ position:fixed;inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:0;
+}
+.star{
+ position:absolute;
+ color:#f5cc70;
+ animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+ from{opacity:.2;transform:scale(.8)}
+ to{opacity:1;transform:scale(1.3)}
+}
+.lanterns{
+ font-size:30px;
+ animation:float 3s ease-in-out infinite alternate;
+}
+@keyframes float{
+ to{transform:translateY(-10px)}
+}
+.message{
+ color:#f5cc70;
+ font-size:17px;
+ line-height:1.8;
+}
+.small{font-size:13px;color:#ccc}
 </style>
 </head>
+
 <body>
+
+<div class="stars" id="stars"></div>
+
 <main>
 
-<h1>🌙 İftar Sayacı</h1>
+<div class="lanterns">🏮　🌙　🏮</div>
+
+<h1>İftar Sayacı</h1>
 <p>Ramazan'ın huzurunu birlikte yaşayalım</p>
 
 <section class="card">
@@ -52,36 +105,44 @@ footer{color:#aaa;margin:30px 0}
 </section>
 
 <section class="card">
-<h2>🕒 Türkiye Saati</h2>
+<h2>🕒 Canlı Saat</h2>
 <div id="clock">--:--:--</div>
 <p id="today"></p>
 </section>
 
 <section class="card">
 <h2>🌅 İftara Kalan Süre</h2>
-<div id="countdown">Yükleniyor...</div>
-<p id="iftarStatus">İftar vakti alınıyor...</p>
-<p>Akşam vakti: <b id="iftarTime">--:--</b></p>
+<div id="countdown">--:--:--</div>
+<p id="iftarStatus">Vakit yükleniyor...</p>
+<p>Akşam: <b id="iftarTime">--:--</b></p>
+</section>
+
+<section class="card">
+<h2>🕌 Namaz Vakitleri</h2>
+<div id="prayerTimes">Vakitler yükleniyor...</div>
+<p class="small">Vakitler internet üzerinden alınır. Kesin vakitler için Diyanet takvimini kontrol et.</p>
 </section>
 
 <section class="card">
 <h2>🌙 Ramazan Geri Sayımı</h2>
-<div id="ramadan">Hesaplanıyor...</div>
-<p>2027 Ramazan başlangıcı tahmini: 8 Şubat</p>
+<div id="ramadanCountdown" class="message">Hesaplanıyor...</div>
+<p>2027 Ramazan başlangıcı tahmini: 8 Şubat.</p>
+<p class="small">Tarih resmî takvim ve hilal gözlemine göre değişebilir.</p>
 </section>
 
 <section class="card">
 <h2>✨ Ramazan Köşesi</h2>
-<p>Ramazan; paylaşmanın, sabrın, yardımlaşmanın ve dayanışmanın ayıdır.</p>
+<p>Ramazan; sabır, paylaşma, yardımlaşma ve dayanışma ayıdır.</p>
 <p>Sevdiklerimizle güzel sofralarda buluşmak ve ihtiyaç sahiplerini hatırlamak bu ayın güzelliklerindendir.</p>
+<div class="lanterns">🌙 ⭐ 🏮</div>
 </section>
 
 <section class="card">
 <h2>📿 Dijital Tesbih</h2>
 <div id="tesbihCount">0</div>
-<button onclick="increase()">+1</button>
+<button onclick="increaseTasbih()">+1</button>
 <button onclick="resetTasbih()">Sıfırla</button>
-<p id="tesbihMessage">Zikir sayacını kullanabilirsin.</p>
+<p id="tesbihMessage">Allah kabul etsin.</p>
 </section>
 
 <section class="card menu">
@@ -94,32 +155,60 @@ footer{color:#aaa;margin:30px 0}
 <li>🍞 Ramazan pidesi</li>
 <li>🍮 Sütlaç veya güllaç</li>
 </ul>
-<p><b>Not:</b> Menü öneridir. İhtiyaçlarına ve damak zevkine göre değiştirebilirsin.</p>
+<p class="small">Menü önerisidir. İsteğine göre değiştirebilirsin.</p>
 </section>
 
 <section class="card menu">
 <h2>🗓️ Ramazan Takvimi</h2>
-<p>Ramazan boyunca günlük planını buradan takip edebilirsin.</p>
 <ul>
 <li>1. Gün – Ramazan'a merhaba</li>
 <li>10. Gün – Paylaşma ve yardımlaşma</li>
 <li>15. Gün – Aile ve dostlarla buluşma</li>
-<li>20. Gün – Kadir Gecesi'ni beklerken</li>
-<li>30. Gün – Bayram hazırlıkları</li>
+<li>20. Gün – Ramazan'ın son günlerine hazırlık</li>
+<li>Son Gün – Bayram hazırlıkları</li>
 </ul>
-<p>Özel günlerin kesin tarihleri resmî takvime göre kontrol edilmelidir.</p>
+<p class="small">Özel günlerin tarihleri resmî takvime göre kontrol edilmelidir.</p>
+</section>
+
+<section class="card">
+<h2>💚 Günlük İyilikler</h2>
+<div id="goodDeeds">
+<p><label><input type="checkbox" value="1"> Birine yardım ettim</label></p>
+<p><label><input type="checkbox" value="2"> Güzel bir söz söyledim</label></p>
+<p><label><input type="checkbox" value="3"> Bir şeyler paylaştım</label></p>
+<p><label><input type="checkbox" value="4"> Aileme zaman ayırdım</label></p>
+<p><label><input type="checkbox" value="5"> Çevremi temiz tuttum</label></p>
+</div>
+<p id="deedProgress">0 / 5 tamamlandı</p>
+</section>
+
+<section class="card">
+<h2>📖 Kur'an Okuma Takipçisi</h2>
+<p>Bugün okuduğun sayfa sayısını yaz.</p>
+<input id="quranPages" type="number" min="0" max="604" placeholder="Örneğin: 10">
+<button onclick="saveQuran()">Kaydet</button>
+<p id="quranResult">Henüz kayıt yok.</p>
 </section>
 
 <section class="card">
 <h2>🤲 Günün Duası</h2>
-<p id="dua">Allah'ım, bize iyilik, sağlık, huzur ve bereket nasip et.</p>
+<p id="dua" class="message">Allah'ım, bize iyilik, sağlık, huzur ve bereket nasip et.</p>
 <button onclick="newDua()">Başka dua göster</button>
 </section>
 
 <section class="card">
 <h2>📖 Günün Ayeti</h2>
-<p>“Şüphesiz Allah sabredenlerle beraberdir.”</p>
-<p><b>Bakara Suresi, 153. ayet</b></p>
+<p class="message">“Şüphesiz Allah sabredenlerle beraberdir.”</p>
+<p>Bakara Suresi, 153. ayet</p>
+</section>
+
+<section class="card">
+<h2>💌 Ramazan Mesajı Oluştur</h2>
+<p id="ramadanMessage" class="message">
+Ramazan ayınız mübarek olsun! Evinize huzur, sofranıza bereket gelsin. 🌙
+</p>
+<button onclick="newMessage()">Yeni mesaj</button>
+<button onclick="shareMessage()">Paylaş</button>
 </section>
 
 <footer>
@@ -148,6 +237,7 @@ const provinces=[
 ];
 
 const city=document.getElementById("city");
+
 provinces.forEach(name=>{
  const option=document.createElement("option");
  option.value=name;
@@ -165,67 +255,131 @@ function todayKey(){
  return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();
 }
 
-function clockUpdate(){
+function updateClock(){
  const now=new Date();
+
  document.getElementById("clock").textContent=
  now.toLocaleTimeString("tr-TR");
+
  document.getElementById("today").textContent=
  now.toLocaleDateString("tr-TR",{dateStyle:"full"});
 
  const ramadan=new Date(2027,1,8);
  const days=Math.ceil((ramadan-now)/86400000);
- document.getElementById("ramadan").textContent=
+
+ document.getElementById("ramadanCountdown").textContent=
  days>0?days+" gün kaldı":"Ramazan başladı!";
 }
 
-async function loadIftar(){
- const now=new Date();
- const date=String(now.getDate()).padStart(2,"0")+"-"+
- String(now.getMonth()+1).padStart(2,"0")+"-"+now.getFullYear();
+async function loadPrayerTimes(){
+ const box=document.getElementById("prayerTimes");
+ box.textContent="Vakitler yükleniyor...";
 
- document.getElementById("selectedCity").textContent=city.value;
- document.getElementById("iftarStatus").textContent="Vakit yükleniyor...";
+ const now=new Date();
+ const date=
+ String(now.getDate()).padStart(2,"0")+"-"+
+ String(now.getMonth()+1).padStart(2,"0")+"-"+
+ now.getFullYear();
 
  try{
-  const url="https://api.aladhan.com/v1/timingsByCity/"+
+  const url=
+  "https://api.aladhan.com/v1/timingsByCity/"+
   date+"?city="+encodeURIComponent(city.value)+
   "&country=Turkey&method=13";
 
   const response=await fetch(url);
-  if(!response.ok)throw new Error("API hatası");
+  if(!response.ok)throw new Error("Bağlantı hatası");
 
-  const data=await response.json();
-  if(data.code!==200)throw new Error("Vakit bulunamadı");
+  const result=await response.json();
+  if(result.code!==200)throw new Error("Vakit bulunamadı");
 
-  const time=data.data.timings.Maghrib.match(/(\d{1,2}):(\d{2})/);
-  if(!time)throw new Error("Saat okunamadı");
+  const t=result.data.timings;
 
-  iftarDate=new Date(now.getFullYear(),now.getMonth(),
-  now.getDate(),Number(time[1]),Number(time[2]));
+  const names=[
+   ["İmsak","Fajr"],
+   ["Güneş","Sunrise"],
+   ["Öğle","Dhuhr"],
+   ["İkindi","Asr"],
+   ["Akşam","Maghrib"],
+   ["Yatsı","Isha"]
+  ];
+
+  box.innerHTML=names.map(([label,key])=>
+   "<p>"+label+": <b>"+t[key]+"</b></p>"
+  ).join("");
+
+ }catch(error){
+  box.textContent="Vakitler alınamadı. İnternet bağlantını kontrol et.";
+ }
+}
+
+async function loadIftar(){
+ const now=new Date();
+
+ const date=
+ String(now.getDate()).padStart(2,"0")+"-"+
+ String(now.getMonth()+1).padStart(2,"0")+"-"+
+ now.getFullYear();
+
+ document.getElementById("selectedCity").textContent=
+ city.options[city.selectedIndex].text+" seçildi";
+
+ document.getElementById("iftarStatus").textContent=
+ "İftar vakti yükleniyor...";
+
+ try{
+  const url=
+  "https://api.aladhan.com/v1/timingsByCity/"+
+  date+"?city="+encodeURIComponent(city.value)+
+  "&country=Turkey&method=13";
+
+  const response=await fetch(url);
+  if(!response.ok)throw new Error("Bağlantı hatası");
+
+  const result=await response.json();
+  if(result.code!==200)throw new Error("Vakit yok");
+
+  const match=result.data.timings.Maghrib.match(/(\d{1,2}):(\d{2})/);
+  if(!match)throw new Error("Saat okunamadı");
+
+  const hour=Number(match[1]);
+  const minute=Number(match[2]);
+
+  if(hour>23||minute>59)throw new Error("Geçersiz saat");
+
+  iftarDate=new Date(
+   now.getFullYear(),now.getMonth(),now.getDate(),
+   hour,minute,0
+  );
 
   document.getElementById("iftarTime").textContent=
-  time[1]+":"+time[2];
+   String(hour).padStart(2,"0")+":"+
+   String(minute).padStart(2,"0");
 
-  document.getElementById("iftarStatus").textContent="İftar vakti hazır.";
+  document.getElementById("iftarStatus").textContent=
+   "İftar vakti hazır.";
+
   loadedDate=todayKey();
-  countdownUpdate();
+  updateCountdown();
+
  }catch(error){
   iftarDate=null;
   document.getElementById("countdown").textContent="--:--:--";
   document.getElementById("iftarTime").textContent="--:--";
   document.getElementById("iftarStatus").textContent=
-  "Vakit alınamadı. İnternet bağlantını kontrol et.";
+   "Vakit alınamadı. İnternet bağlantısını kontrol et.";
  }
 }
 
-function countdownUpdate(){
+function updateCountdown(){
  if(!iftarDate)return;
- let diff=iftarDate-new Date();
+
+ const diff=iftarDate-new Date();
 
  if(diff<=0){
   document.getElementById("countdown").textContent="🌙 İftar vakti!";
   document.getElementById("iftarStatus").textContent=
-  "Bugünkü iftar vakti geldi.";
+   "Bugünkü iftar vakti geldi.";
   return;
  }
 
@@ -234,58 +388,156 @@ function countdownUpdate(){
  const s=Math.floor(diff%60000/1000);
 
  document.getElementById("countdown").textContent=
- [h,m,s].map(n=>String(n).padStart(2,"0")).join(":");
+  [h,m,s].map(n=>String(n).padStart(2,"0")).join(":");
 }
 
 city.addEventListener("change",()=>{
  localStorage.setItem("iftarCity",city.value);
  loadIftar();
+ loadPrayerTimes();
 });
 
+// TESBİH
 let tesbih=Number(localStorage.getItem("tesbih")||0);
 
-function showTesbih(){
+function showTasbih(){
  document.getElementById("tesbihCount").textContent=tesbih;
 }
 
-function increase(){
+function increaseTasbih(){
  tesbih++;
  localStorage.setItem("tesbih",tesbih);
- showTesbih();
- document.getElementById("tesbihMessage").textContent=
- "Allah kabul etsin.";
+ showTasbih();
+ document.getElementById("tesbihMessage").textContent="Allah kabul etsin.";
 }
 
 function resetTasbih(){
  tesbih=0;
  localStorage.setItem("tesbih",0);
- showTesbih();
- document.getElementById("tesbihMessage").textContent=
- "Sayaç sıfırlandı.";
+ showTasbih();
+ document.getElementById("tesbihMessage").textContent="Sayaç sıfırlandı.";
 }
 
+// GÜNLÜK İYİLİKLER
+const deedChecks=document.querySelectorAll(
+ '#goodDeeds input[type="checkbox"]'
+);
+
+deedChecks.forEach(check=>{
+ check.checked=localStorage.getItem("deed_"+check.value)==="true";
+
+ check.addEventListener("change",()=>{
+  localStorage.setItem("deed_"+check.value,check.checked);
+  updateDeeds();
+ });
+});
+
+function updateDeeds(){
+ const done=[...deedChecks].filter(x=>x.checked).length;
+ document.getElementById("deedProgress").textContent=
+  done+" / "+deedChecks.length+" tamamlandı";
+}
+
+// KUR'AN TAKİBİ
+document.getElementById("quranPages").value=
+ localStorage.getItem("quranPages")||"";
+
+if(localStorage.getItem("quranPages")){
+ document.getElementById("quranResult").textContent=
+  localStorage.getItem("quranPages")+" sayfa kayıtlı.";
+}
+
+function saveQuran(){
+ const input=document.getElementById("quranPages");
+ const pages=Number(input.value);
+
+ if(!Number.isInteger(pages)||pages<0||pages>604){
+  alert("0 ile 604 arasında sayfa sayısı gir.");
+  return;
+ }
+
+ localStorage.setItem("quranPages",pages);
+
+ document.getElementById("quranResult").textContent=
+  pages+" sayfa okuma kaydedildi. Allah kabul etsin!";
+}
+
+// DUALAR
 const duas=[
-"Allah'ım, bize iyilik, sağlık, huzur ve bereket nasip et.",
-"Allah'ım, ailemize ve sevdiklerimize sağlık ve huzur ver.",
-"Allah'ım, güzel işler yapmayı ve paylaşmayı nasip et.",
-"Allah'ım, dualarımızı kabul eyle."
+ "Allah'ım, bize iyilik, sağlık, huzur ve bereket nasip et.",
+ "Allah'ım, ailemize ve sevdiklerimize sağlık ve huzur ver.",
+ "Allah'ım, güzel işler yapmayı ve paylaşmayı nasip et.",
+ "Allah'ım, dualarımızı kabul eyle."
 ];
 
 let duaIndex=0;
+
 function newDua(){
  duaIndex=(duaIndex+1)%duas.length;
  document.getElementById("dua").textContent=duas[duaIndex];
 }
 
-showTesbih();
-clockUpdate();
+// RAMAZAN MESAJLARI
+const messages=[
+ "Ramazan ayınız mübarek olsun! Evinize huzur, sofranıza bereket gelsin. 🌙",
+ "Dualarınızın kabul olduğu, gönüllerinizin huzur bulduğu bir Ramazan dilerim.",
+ "Sevgi, paylaşma ve kardeşlik dolu bir Ramazan geçirmeniz dileğiyle.",
+ "Ramazan'ın güzellikleri hayatınıza mutluluk getirsin. Hayırlı Ramazanlar!"
+];
+
+function newMessage(){
+ const random=Math.floor(Math.random()*messages.length);
+ document.getElementById("ramadanMessage").textContent=messages[random];
+}
+
+async function shareMessage(){
+ const message=document.getElementById("ramadanMessage").textContent;
+
+ if(navigator.share){
+  try{
+   await navigator.share({text:message});
+  }catch(error){}
+ }else{
+  try{
+   await navigator.clipboard.writeText(message);
+   alert("Mesaj kopyalandı!");
+  }catch(error){
+   alert("Mesajı seçip kopyalayabilirsin.");
+  }
+ }
+}
+
+// YILDIZLAR
+const stars=document.getElementById("stars");
+
+for(let i=0;i<35;i++){
+ const star=document.createElement("span");
+ star.className="star";
+ star.textContent="✦";
+ star.style.left=Math.random()*100+"%";
+ star.style.top=Math.random()*100+"%";
+ star.style.fontSize=(8+Math.random()*12)+"px";
+ star.style.animationDelay=Math.random()*3+"s";
+ stars.appendChild(star);
+}
+
+// BAŞLAT
+showTasbih();
+updateDeeds();
+updateClock();
 loadIftar();
+loadPrayerTimes();
 
 setInterval(()=>{
- clockUpdate();
- countdownUpdate();
- if(todayKey()!==loadedDate)loadIftar();
+ updateClock();
+ updateCountdown();
+
+ if(todayKey()!==loadedDate){
+  loadIftar();
+  loadPrayerTimes();
+ }
 },1000);
+
 </script>
 </body>
 </html>
