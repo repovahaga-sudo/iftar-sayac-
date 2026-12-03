@@ -1,10 +1,12 @@
 
-const CACHE_NAME = "iftar-sayaci-v1";
+const CACHE_NAME = "iftar-sayaci-v2";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
-  "./manifest.json"
+  "./manifest.json",
+  "./simgeler/icon-192.png",
+  "./simgeler/icon-512.png"
 ];
 
 self.addEventListener("install", event => {
@@ -33,8 +35,10 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
 
-  if (request.method !== "GET" ||
-      url.origin !== self.location.origin) {
+  if (
+    request.method !== "GET" ||
+    url.origin !== self.location.origin
+  ) {
     return;
   }
 
