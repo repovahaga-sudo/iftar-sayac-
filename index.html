@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#145c3b">
-<meta name="description" content="İftar Sayacı, namaz vakitleri ve Ramazan özellikleri.">
-<link rel="manifest" href="manifest.json">
+<meta name="description" content="Namaz vakitleri, iftar sayacı ve Ramazan özellikleri.">
+<link rel="manifest" href="./manifest.json">
 <title>İftar Sayacı 🌙</title>
 
 <style>
@@ -24,7 +24,7 @@ h1{font-size:34px}
 h2{font-size:22px}
 p{line-height:1.6}
 .card{
- background:#ffffff;
+ background:#fff;
  border:1px solid #a5d6a7;
  border-radius:20px;
  padding:20px;
@@ -37,20 +37,12 @@ button,select,input,textarea{
  font-size:16px;
 }
 button{
- background:#198754;
- color:white;
- border:0;
- font-weight:bold;
- cursor:pointer;
- margin:5px;
+ background:#198754;color:white;border:0;
+ font-weight:bold;cursor:pointer;margin:5px;
 }
-button:active{transform:scale(.97)}
 select,input,textarea{
- width:100%;
- border:1px solid #81c784;
- margin:10px 0;
- background:#f8fff8;
- color:#183b2b;
+ width:100%;border:1px solid #81c784;
+ margin:10px 0;background:#f8fff8;color:#183b2b;
 }
 #clock{font-size:28px;color:#145c3b}
 #countdown{font-size:36px;color:#198754;font-weight:bold}
@@ -60,16 +52,14 @@ select,input,textarea{
 .lanterns{font-size:30px}
 .menu{text-align:left}
 .menu li{margin:10px 0}
-footer{color:#607d68;margin:35px 0}
+label{display:block;margin:12px}
 .banner{
- padding:25px 12px;
- border-radius:20px;
- color:white;
- background:linear-gradient(135deg,#145c3b,#2e8b57);
+ padding:25px 12px;border-radius:20px;
+ color:white;background:linear-gradient(135deg,#145c3b,#2e8b57);
  margin:15px 0;
 }
 .banner h1{color:white}
-label{display:block;margin:12px}
+footer{color:#607d68;margin:35px 0}
 </style>
 </head>
 
@@ -205,7 +195,6 @@ provinces.forEach(name=>{
  option.textContent=name;
  city.appendChild(option);
 });
-
 city.value=localStorage.getItem("iftarCity")||"Ankara";
 
 let iftarDate=null;
@@ -392,7 +381,14 @@ setInterval(()=>{
  }
 },1000);
 
-// PWA servis çalışanını sonraki adımda ekleyeceğiz.
+// PWA kaydı
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js")
+   .then(()=>console.log("İftar Sayacı hazır!"))
+   .catch(error=>console.log("PWA hatası:",error));
+ });
+}
 </script>
 </body>
 </html>
