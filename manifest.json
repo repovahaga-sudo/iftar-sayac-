@@ -1,3 +1,4 @@
+
 {
   "name": "İftar Sayacı",
   "short_name": "İftar",
@@ -6,17 +7,17 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f1f8f2",
+  "background_color": "#e8f5e9",
   "theme_color": "#145c3b",
   "lang": "tr",
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "simgeler/icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "simgeler/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
