@@ -1,10 +1,38 @@
-"screenshots": [
-  {
-    "src": "Screenshot_20261207_011621_Samsung%20Browser.jpg",
-    "form_factor": "narrow"
-  },
-  {
-    "src": "Screenshot_20261207_011630_Samsung%20Browser.jpg",
-    "form_factor": "narrow"
-  }
-]
+
+{
+  "id": "./",
+  "name": "İftar Sayacı",
+  "short_name": "İftar",
+  "description": "İftar vakitlerini, namaz saatlerini ve kalan süreyi takip edebileceğiniz uygulama.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e8f5e9",
+  "theme_color": "#145c3b",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "Screenshot_20261207_011621_Samsung%20Browser.jpg",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "Screenshot_20261207_011630_Samsung%20Browser.jpg",
+      "form_factor": "narrow"
+    }
+  ]
+}
