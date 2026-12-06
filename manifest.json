@@ -1,14 +1,10 @@
 "screenshots": [
   {
-    "src": "screenshots/Screenshot_20261207_011621_Samsung%20Browser.jpg",
-    "sizes": "1080x1920",
-    "type": "image/jpeg",
+    "src": "Screenshot_20261207_011621_Samsung%20Browser.jpg",
     "form_factor": "narrow"
   },
   {
-    "src": "screenshots/Screenshot_20261207_011630_Samsung%20Browser.jpg",
-    "sizes": "1080x1920",
-    "type": "image/jpeg",
+    "src": "Screenshot_20261207_011630_Samsung%20Browser.jpg",
     "form_factor": "narrow"
   }
 ]
