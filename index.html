@@ -11,6 +11,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 :root{
   --bg:#e8f5e9;
   --card:#fff;
@@ -20,6 +21,7 @@
   --border:#dcebe0;
   --field:#f8fff9;
 }
+
 body.dark{
   --bg:#101b16;
   --card:#1c2b23;
@@ -29,6 +31,7 @@ body.dark{
   --border:#34483b;
   --field:#26382d;
 }
+
 body{
   margin:0;
   font-family:Arial,sans-serif;
@@ -36,6 +39,7 @@ body{
   color:var(--text);
   transition:.2s;
 }
+
 header{
   margin:16px;
   padding:35px 15px;
@@ -43,9 +47,17 @@ header{
   color:white;
   background:linear-gradient(135deg,#0b5135,#168451);
   border-radius:25px;
+  position:relative;
 }
+
 header h1{font-size:32px}
-main{max-width:750px;margin:auto;padding:0 15px 30px}
+
+main{
+  max-width:750px;
+  margin:auto;
+  padding:0 15px 30px;
+}
+
 .card{
   background:var(--card);
   padding:22px;
@@ -54,9 +66,21 @@ main{max-width:750px;margin:auto;padding:0 15px 30px}
   box-shadow:0 5px 18px #145c3b15;
   text-align:center;
 }
+
 h2{color:var(--green)}
-.clock{font-size:35px;font-weight:bold;margin:15px}
-.countdown{font-size:27px;font-weight:bold;color:#23965d}
+
+.clock{
+  font-size:35px;
+  font-weight:bold;
+  margin:15px;
+}
+
+.countdown{
+  font-size:27px;
+  font-weight:bold;
+  color:#23965d;
+}
+
 select,input,textarea{
   width:100%;
   padding:13px;
@@ -67,6 +91,7 @@ select,input,textarea{
   background:var(--field);
   color:var(--text);
 }
+
 button{
   background:var(--green);
   color:white;
@@ -77,27 +102,63 @@ button{
   margin:5px;
   cursor:pointer;
 }
+
 button:active{transform:scale(.97)}
+
 .prayer{
   display:flex;
   justify-content:space-between;
   padding:12px;
   border-bottom:1px solid var(--border);
 }
-.big-number{font-size:48px;font-weight:bold;margin:15px}
+
+.big-number{
+  font-size:48px;
+  font-weight:bold;
+  margin:15px;
+}
+
 .note{text-align:left}
-.check{text-align:left;padding:7px}
+
+.check{
+  text-align:left;
+  padding:7px;
+}
+
 .check input{width:auto}
-.arabic{font-size:29px;line-height:1.9;direction:rtl}
-.translation{color:var(--muted);line-height:1.7}
-.small{font-size:13px;color:var(--muted)}
-footer{text-align:center;padding:25px;color:var(--muted)}
-.theme-button{position:absolute;right:22px;top:22px}
-header{position:relative}
+
+.arabic{
+  font-size:29px;
+  line-height:1.9;
+  direction:rtl;
+}
+
+.translation{
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.small{
+  font-size:13px;
+  color:var(--muted);
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+}
+
+.theme-button{
+  position:absolute;
+  right:12px;
+  top:12px;
+}
 </style>
 </head>
 
 <body>
+
 <header>
   <button class="theme-button" onclick="toggleTheme()">🌙 Tema</button>
   <div style="font-size:42px">🏮 🌙 🏮</div>
@@ -135,9 +196,16 @@ header{position:relative}
 <section class="card">
 <h2>🔔 Hatırlatmalar</h2>
 <p>Bildirim izni vererek uygulama açıkken namaz vakti hatırlatmaları alabilirsin.</p>
+
 <button onclick="enableNotifications()">Bildirim İznini Aç</button>
+
+<button onclick="subscribePush()">Sunucuya Bildirim Kaydı Yap</button>
+
 <p id="notificationStatus" class="small">Bildirim izni henüz alınmadı.</p>
-<p class="small">Not: Uygulama kapalıyken hatırlatmaların çalışması garanti değildir.</p>
+
+<p class="small">
+Push aboneliği için VAPID anahtarı henüz yapılandırılmadı.
+</p>
 </section>
 
 <section class="card">
@@ -209,6 +277,12 @@ header{position:relative}
 <script>
 const $ = id => document.getElementById(id);
 
+const PUSH_SERVER =
+"https://lively-hat-de30.repovahaga.workers.dev";
+
+// VAPID açık anahtarı daha sonra buraya eklenecek.
+const VAPID_PUBLIC_KEY = "";
+
 const cities=[
 "Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara",
 "Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl",
@@ -232,14 +306,17 @@ cities.forEach(city=>{
  option.textContent=city;
  $("city").appendChild(option);
 });
+
 $("city").value=localStorage.getItem("iftarCity")||"Ankara";
 
 function toggleTheme(){
  document.body.classList.toggle("dark");
  const dark=document.body.classList.contains("dark");
  localStorage.setItem("iftarTheme",dark?"dark":"light");
- document.querySelector('meta[name="theme-color"]').content=dark?"#101b16":"#145c3b";
+ document.querySelector('meta[name="theme-color"]').content=
+ dark?"#101b16":"#145c3b";
 }
+
 if(localStorage.getItem("iftarTheme")==="dark"){
  document.body.classList.add("dark");
  document.querySelector('meta[name="theme-color"]').content="#101b16";
@@ -252,6 +329,7 @@ function updateClock(){
   weekday:"long",year:"numeric",month:"long",day:"numeric"
  });
 }
+
 updateClock();
 setInterval(updateClock,1000);
 
@@ -267,8 +345,10 @@ async function loadPrayerTimes(){
  try{
   const url="https://api.aladhan.com/v1/timingsByCity?city="+
    encodeURIComponent(city)+"&country=Turkey&method=13";
+
   const response=await fetch(url);
   if(!response.ok)throw new Error("Sunucu yanıt vermedi");
+
   const result=await response.json();
   if(result.code!==200)throw new Error("Vakit bilgisi alınamadı");
 
@@ -282,76 +362,100 @@ async function loadPrayerTimes(){
   };
 
   $("prayers").replaceChildren();
+
   Object.keys(names).forEach(key=>{
    const row=document.createElement("div");
    row.className="prayer";
+
    const name=document.createElement("b");
    name.textContent=names[key];
+
    const time=document.createElement("span");
    time.textContent=t[key];
+
    row.append(name,time);
    $("prayers").appendChild(row);
   });
 
   $("iftarInfo").textContent=city+" için akşam vakti: "+maghrib;
   $("cityStatus").textContent=city+" vakitleri güncellendi.";
+
  }catch(error){
-  $("prayers").textContent="Vakitler alınamadı. İnternet bağlantını kontrol edip tekrar dene.";
+  $("prayers").textContent=
+  "Vakitler alınamadı. İnternet bağlantını kontrol edip tekrar dene.";
  }
 }
+
 loadPrayerTimes();
 
 function updateIftar(){
  if(!maghrib)return;
+
  const parts=maghrib.split(":");
  const now=new Date();
  let target=new Date();
+
  target.setHours(Number(parts[0]),Number(parts[1]),0,0);
+
  if(target<=now)target.setDate(target.getDate()+1);
+
  const diff=target-now;
  const h=Math.floor(diff/3600000);
  const m=Math.floor(diff%3600000/60000);
  const s=Math.floor(diff%60000/1000);
- $("iftar").textContent=`${h} saat ${m} dakika ${s} saniye`;
+
+ $("iftar").textContent=
+ `${h} saat ${m} dakika ${s} saniye`;
 }
+
 setInterval(updateIftar,1000);
 
 function updateRamadan(){
  const target=new Date("2027-02-08T00:00:00");
  const diff=target-new Date();
- $("ramadan").textContent=diff<=0?"Ramazan geldi! 🌙":
- Math.ceil(diff/86400000)+" gün";
+
+ $("ramadan").textContent=
+ diff<=0?"Ramazan geldi! 🌙":Math.ceil(diff/86400000)+" gün";
 }
+
 updateRamadan();
 setInterval(updateRamadan,60000);
 
 let count=Number(localStorage.getItem("tasbih")||0);
 let targetCount=Number(localStorage.getItem("tasbihTarget")||33);
+
 $("target").value=String(targetCount);
 
 function showCount(){
  $("count").textContent=count;
  $("targetStatus").textContent=targetCount?
-  "Hedef: "+targetCount+" | Kalan: "+Math.max(0,targetCount-count):
-  "Hedef belirlenmedi";
+ "Hedef: "+targetCount+" | Kalan: "+Math.max(0,targetCount-count):
+ "Hedef belirlenmedi";
 }
+
 function increase(){
  count++;
  localStorage.setItem("tasbih",count);
  showCount();
- if(targetCount&&count===targetCount)alert("Tebrikler! Hedefine ulaştın. 🌙");
+
+ if(targetCount&&count===targetCount){
+  alert("Tebrikler! Hedefine ulaştın. 🌙");
+ }
 }
+
 function resetCount(){
  if(!confirm("Tesbih sayacı sıfırlansın mı?"))return;
  count=0;
  localStorage.setItem("tasbih",count);
  showCount();
 }
+
 function changeTarget(){
  targetCount=Number($("target").value);
  localStorage.setItem("tasbihTarget",targetCount);
  showCount();
 }
+
 showCount();
 
 const duas=[
@@ -380,7 +484,9 @@ const duas=[
   meaning:"Rabbimiz, bize dünyada da ahirette de iyilik ver."
  }
 ];
+
 let duaIndex=0;
+
 function showDua(){
  const d=duas[duaIndex];
  $("duaTitle").textContent=d.title;
@@ -388,62 +494,167 @@ function showDua(){
  $("duaRead").textContent="Okunuşu: "+d.read;
  $("duaMeaning").textContent="Anlamı: "+d.meaning;
 }
+
 function nextDua(){
  duaIndex=(duaIndex+1)%duas.length;
  showDua();
 }
+
 showDua();
 
 $("note").value=localStorage.getItem("iftarNote")||"";
+
 function saveNote(){
  localStorage.setItem("iftarNote",$("note").value);
  $("noteStatus").textContent="Notun kaydedildi. ✅";
 }
 
 $("pages").value=localStorage.getItem("quranPages")||"";
+
 function savePages(){
  const value=$("pages").value;
- if(value===""||Number(value)<0)return alert("Geçerli bir sayfa sayısı gir.");
+
+ if(value===""||Number(value)<0){
+  return alert("Geçerli bir sayfa sayısı gir.");
+ }
+
  localStorage.setItem("quranPages",value);
  $("pageStatus").textContent=value+" sayfa kaydedildi. 📖";
 }
 
-const deedChecks=[...document.querySelectorAll("#goodDeeds input")];
+const deedChecks=[
+ ...document.querySelectorAll("#goodDeeds input")
+];
+
 deedChecks.forEach((check,i)=>{
  check.checked=localStorage.getItem("deed"+i)==="true";
+
  check.addEventListener("change",()=>{
   localStorage.setItem("deed"+i,check.checked);
  });
 });
 
+// Uygulama açıkken yerel bildirim izni
 async function enableNotifications(){
  if(!("Notification" in window)){
-  $("notificationStatus").textContent="Bu tarayıcı bildirimleri desteklemiyor.";
+  $("notificationStatus").textContent=
+  "Bu tarayıcı bildirimleri desteklemiyor.";
   return;
  }
+
  const permission=await Notification.requestPermission();
+
  $("notificationStatus").textContent=
-  permission==="granted"?
-  "Bildirim izni verildi. Uygulama açıkken hatırlatma yapılabilir.":
-  "Bildirim izni verilmedi.";
+ permission==="granted"?
+ "Bildirim izni verildi.":
+ "Bildirim izni verilmedi.";
 }
+
+// Push aboneliğini sunucuya kaydetme
+function base64ToUint8Array(base64String){
+ const padding="=".repeat((4-base64String.length%4)%4);
+
+ const base64=(base64String+padding)
+  .replace(/-/g,"+")
+  .replace(/_/g,"/");
+
+ const raw=atob(base64);
+
+ return Uint8Array.from(
+  raw,
+  char=>char.charCodeAt(0)
+ );
+}
+
+async function subscribePush(){
+ try{
+  if(!("serviceWorker" in navigator)||
+     !("PushManager" in window)){
+   throw new Error("Tarayıcı Push bildirimlerini desteklemiyor.");
+  }
+
+  if(!VAPID_PUBLIC_KEY){
+   throw new Error("VAPID açık anahtarı henüz eklenmedi. Önce sunucu anahtarlarını hazırlamalıyız.");
+  }
+
+  const permission=await Notification.requestPermission();
+
+  if(permission!=="granted"){
+   throw new Error("Bildirim izni verilmedi.");
+  }
+
+  const registration=await navigator.serviceWorker.ready;
+
+  let subscription=
+   await registration.pushManager.getSubscription();
+
+  if(!subscription){
+   subscription=await registration.pushManager.subscribe({
+    userVisibleOnly:true,
+    applicationServerKey:base64ToUint8Array(VAPID_PUBLIC_KEY)
+   });
+  }
+
+  const response=await fetch(PUSH_SERVER+"/subscribe",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    subscription:subscription.toJSON(),
+    city:$("city").value
+   })
+  });
+
+  const result=await response.json();
+
+  if(!response.ok){
+   throw new Error(result.error||"Abonelik kaydedilemedi.");
+  }
+
+  $("notificationStatus").textContent=
+   "Bildirim aboneliği sunucuya kaydedildi. ✅";
+
+ }catch(error){
+  console.error("Push hatası:",error);
+  $("notificationStatus").textContent=error.message;
+ }
+}
+
 let notified=[];
+
 function checkPrayerReminders(){
- if(!("Notification" in window)||Notification.permission!=="granted")return;
+ if(!("Notification" in window)||
+    Notification.permission!=="granted")return;
+
  const now=new Date();
  const current=now.toTimeString().slice(0,5);
  const dateKey=now.toDateString();
+
  if(!prayerTimes||!Object.keys(prayerTimes).length)return;
- const names={Fajr:"İmsak",Dhuhr:"Öğle",Asr:"İkindi",Maghrib:"Akşam",Isha:"Yatsı"};
+
+ const names={
+  Fajr:"İmsak",
+  Dhuhr:"Öğle",
+  Asr:"İkindi",
+  Maghrib:"Akşam",
+  Isha:"Yatsı"
+ };
+
  Object.keys(names).forEach(key=>{
   const time=String(prayerTimes[key]||"").slice(0,5);
   const id=dateKey+key;
+
   if(current===time&&!notified.includes(id)){
-   new Notification("Namaz vakti",{body:names[key]+" vakti geldi."});
+   new Notification("Namaz vakti",{
+    body:names[key]+" vakti geldi."
+   });
+
    notified.push(id);
   }
  });
 }
+
 setInterval(checkPrayerReminders,15000);
 
 const messages=[
@@ -452,11 +663,15 @@ const messages=[
  "Bir iyilik, bin güzelliğe kapı açar. ✨",
  "Hayırlı Ramazanlar! Dualarınız kabul olsun. 🤲"
 ];
+
 function newMessage(){
- $("message").textContent=messages[Math.floor(Math.random()*messages.length)];
+ $("message").textContent=
+ messages[Math.floor(Math.random()*messages.length)];
 }
+
 async function shareMessage(){
  const text=$("message").textContent;
+
  try{
   if(navigator.share){
    await navigator.share({title:"İftar Sayacı",text});
@@ -467,10 +682,13 @@ async function shareMessage(){
    alert(text);
   }
  }catch(error){
-  if(error.name!=="AbortError")alert("Paylaşım yapılamadı.");
+  if(error.name!=="AbortError"){
+   alert("Paylaşım yapılamadı.");
+  }
  }
 }
 
+// Service Worker
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
   navigator.serviceWorker.register("./sw.js")
@@ -479,5 +697,6 @@ if("serviceWorker" in navigator){
  });
 }
 </script>
+
 </body>
 </html>
